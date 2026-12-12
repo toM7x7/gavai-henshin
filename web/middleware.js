@@ -1,7 +1,7 @@
 // Compatibility gateway for the old Vercel production project only.
-// All new work lives on the Falcon Worker. No legacy API accepts requests.
-const origin = 'https://gavai-suit-lab.tomohaya-falcon-aramaki.workers.dev';
-const publicRoutes = new Set(['/', '/lab', '/forge', '/vr']);
+// All new work lives on the GAVAI Pages site. No legacy API accepts requests.
+const origin = 'https://gavai-henshin.pages.dev';
+const publicRoutes = new Set(['/', '/lab', '/forge', '/vr', '/mirror', '/spatial', '/xrift', '/archive', '/gallery']);
 const oldSuit = /^\/(?:s|ar|mirror)\/GAVAI-[A-Z0-9]{4,5}$/;
 const headers = {
   'Cache-Control': 'private, no-store',

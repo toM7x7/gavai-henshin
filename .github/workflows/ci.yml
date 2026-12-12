@@ -15,6 +15,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # The Python bone-inference tests run Node.js against viewer/shared.
+      - name: Install viewer dependencies
+        run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
       - name: Install dependencies
         run: python -m pip install -e ".[dev]"
       - name: Run tests
